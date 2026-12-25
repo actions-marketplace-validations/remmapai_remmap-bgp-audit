@@ -1,0 +1,39 @@
+name: "RemMap BGP Audit"
+description: "Audit FRR, BIRD, Cisco IOS/NX-OS, Arista EOS, Junos BGP configs and RPKI ROAs offline with SARIF and ASFF."
+author: "RemMap"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "BGP router config, RPKI ROA JSON file, or directory to audit"
+    required: false
+    default: "."
+  platform:
+    description: "Platform: auto, ios_frr, bird, junos, rpki_json"
+    required: false
+    default: "auto"
+  fail-on:
+    description: "Minimum severity to fail CI: error, warning, info, none"
+    required: false
+    default: "error"
+  baseline:
+    description: "Optional baseline JSON file path to suppress known findings"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run remmap-bgp-audit
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_PLATFORM: ${{ inputs.platform }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+      run: bash "${GITHUB_ACTION_PATH}/scripts/action-run.sh"

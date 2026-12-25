@@ -1,0 +1,52 @@
+routing-options {
+    validation {
+        group rpki-validators {
+            session 198.51.100.50 {
+                port 2222;
+            }
+        }
+    }
+}
+policy-options {
+    policy-statement EBGP-IN {
+        term reject-rpki-invalid {
+            from {
+                validation-database invalid;
+                validation-state invalid;
+            }
+            then reject;
+        }
+        term gshut {
+            from community 65535:0;
+            then {
+                local-preference 0;
+            }
+        }
+    }
+}
+protocols {
+    bgp {
+        log-updown;
+        group UPSTREAM {
+            type external;
+            local-role customer;
+            ttl-security;
+            authentication-key "$9$encryptedkey";
+            bfd-liveness-detection {
+                minimum-interval 300;
+            }
+            import EBGP-IN;
+            export EBGP-OUT;
+            family inet {
+                unicast {
+                    prefix-limit {
+                        maximum 1000;
+                    }
+                }
+            }
+            neighbor 198.52.20.1 {
+                peer-as 64494;
+            }
+        }
+    }
+}

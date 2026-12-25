@@ -1,0 +1,21 @@
+{
+  "rpki_caches": [
+    {
+      "host": "rpki.example.net",
+      "port": 323,
+      "transport": "tcp"
+    }
+  ],
+  "roas": [
+    {
+      "asn": "AS65001",
+      "prefix": "10.0.0.0/8",
+      "maxLength": 24
+    },
+    {
+      "asn": "AS64495",
+      "prefix": "198.52.10.0/20",
+      "maxLength": 28
+    }
+  ]
+}
