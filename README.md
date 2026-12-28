@@ -1,3 +1,14 @@
+> **Consolidated into flagship RemMap (`v0.11.0+`)**
+>
+> All rules (`BGP001-BGP024`) and detection logic from `remmap-bgp-audit` now live in the unified flagship CLI: **[remmapai/remmap](https://github.com/remmapai/remmap)** (`network` module).
+>
+> Install & run:
+> ```bash
+> pip install remmap
+> remmap bgp <path>
+> ```
+> This standalone repository is archived for historical reference.
+
 # remmap-bgp-audit
 
 Zero-dependency offline BGP & RPKI/ROA security auditor for **FRR / Quagga**, **BIRD**, **Cisco IOS / IOS-XE / NX-OS**, **Arista EOS**, **Juniper Junos**, and **RPKI/ROA JSON snapshots**.
